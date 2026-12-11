@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Brief - Banking Transactional &amp; Behavioral Analytics</title>
+<style>
+  :root{
+    --bg:#eef0f5; --card:#ffffff; --ink:#1f2937; --head:#111827; --muted:#6b7280;
+    --accent:#d64f22; --zebra:#f7f8fc; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+  .card{max-width:1200px;margin:32px auto;background:var(--card);padding:48px 48px 56px;border-radius:12px;
+        box-shadow:0 1px 3px rgba(17,24,39,.08)}
+  h1{margin:0 0 20px;font-size:34px;line-height:1.2;color:var(--head)}
+  h2{margin:44px 0 14px;font-size:22px;color:var(--head)}
+  p{margin:0 0 12px}
+  .meta p{margin:2px 0}
+  .meta b{color:var(--head)}
+  ol,ul{padding-left:24px;margin:0}
+  ol li,ul li{margin:0 0 10px}
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 4px}
+  thead th{background:var(--accent);color:#fff;text-align:left;padding:12px 12px;font-weight:700;white-space:nowrap}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:var(--zebra)}
+  .note{color:var(--muted);font-size:14px}
+  .todo{background:#fef08a;padding:0 5px;border-radius:3px}
+  figure{margin:10px 0 18px}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+  @media (max-width:700px){.card{padding:28px 18px;margin:12px}}
+  @media print{body{background:#fff}.card{box-shadow:none;margin:0;max-width:none}}
+</style>
+</head>
+<body>
+<div class="card">
+
+<h1>Banking Transactional &amp; Behavioral Analytics</h1>
+
+<div class="meta">
+  <p><b>Người dùng kết quả:</b> Marketing/CRM, Business/Product, Risk/Credit, Branch Management và Digital/Channel</p>
+  <p><b>Kỳ:</b> 2023-01 đến 2025-05-20; mốc tính Recency 2025-05-20 (ngày giao dịch cuối của dataset)</p>
+  <p><b>Timezone:</b> Không áp dụng (TransactionDate dùng ở mức ngày) &nbsp;·&nbsp; <b>Tiền tệ:</b> USD (quy đổi từ EUR/USD gốc theo tỷ giá tham chiếu ECB theo ngày giao dịch)</p>
+  <p><b>Quy mô:</b> 1 bảng nguồn, 20.000 dòng, 19 cột; 8.025 khách hàng.</p>
+</div>
+
+<h2>Bài toán và phạm vi</h2>
+<p>Marketing/CRM và khối Bán lẻ cần biết nhóm khách nào tạo phần lớn giá trị giao dịch và nhóm nào có dấu hiệu giảm hoạt động để ưu tiên chăm sóc. Khối Sản phẩm cần hiểu sản phẩm và loại phí nào đóng góp giá trị; khối Kênh và Chi nhánh cần so sánh hoạt động theo kênh và khu vực. Đồng thời cần đánh giá cách gán Financial Offer hiện tại có gắn với hành vi khách hàng hay không.</p>
+<p>Dữ liệu là một bảng phẳng gồm 20.000 giao dịch của 8.025 khách hàng, từ 01/2023 đến 20/05/2025 (tháng 05/2025 chỉ có 20 ngày). Mỗi dòng là một giao dịch; các thuộc tính khách hàng (CustomerSegment, MonthlyIncome, CustomerScore, RecommendedOffer) lặp lại trên từng dòng. Dataset không có bảng sản phẩm đang nắm giữ, số dư, chi phí hay phản hồi chấp nhận offer, nên không đánh giá được lợi nhuận hay hiệu quả của offer.</p>
+<p>Vì các thuộc tính khách hàng có thể thay đổi giữa các giao dịch, dự án kiểm tra độ ổn định của dữ liệu trước khi kết luận và ghi rõ câu hỏi nào dataset trả lời được. Mọi đề xuất kinh doanh được ghi là giả thuyết vì không có dữ liệu phản hồi.</p>
+
+<h2>Câu hỏi cần phân tích</h2>
+<ol>
+  <li>Số giao dịch, Amount và giá trị giao dịch trung bình (ATV) thay đổi theo tháng như thế nào? Tăng giảm đến từ số giao dịch hay từ giá trị trên mỗi giao dịch? Loại tháng 05/2025 (chưa đủ ngày) khỏi so sánh.</li>
+  <li>Nhóm khách nào (theo RFM, áp dụng cho toàn bộ khách, ngưỡng cố định) tạo phần lớn giá trị, và nhóm nào có dấu hiệu giảm hoạt động? So % Amount với % khách và luôn kèm số khách của từng nhóm.</li>
+  <li>Sản phẩm nào đóng góp nhiều Amount nhất: do tần suất giao dịch hay do quy mô mỗi giao dịch? Đối chiếu % giao dịch, ATV và % Amount theo ProductCategory.</li>
+  <li>Doanh thu phí gồm những thành phần nào (phí thẻ, phí bảo hiểm, phí trả chậm), thành phần nào chiếm tỷ trọng lớn nhất và vì sao? Kiểm tra phí gắn với sản phẩm hay loại giao dịch nào.</li>
+  <li>Hoạt động giao dịch có khác nhau giữa các kênh, thành phố và loại giao dịch không? Có dịch chuyển kênh theo thời gian không? Không kết luận từ chênh lệch nhỏ nằm trong mức dao động hằng tháng.</li>
+  <li>Số sản phẩm mỗi khách đã giao dịch (Cross-sell Index) liên hệ thế nào với số giao dịch của khách? Tách phần tăng cơ học theo số giao dịch khỏi tín hiệu cross-sell thực.</li>
+  <li>Financial Offer được gán theo quy tắc nào? Có gắn với Segment, sản phẩm hay hành vi (RFM) của khách không? Dataset không có dữ liệu chấp nhận offer nên chỉ đánh giá được cấu trúc, không đánh giá được hiệu quả.</li>
+  <li>Các thuộc tính khách hàng (MonthlyIncome, CustomerSegment, CustomerScore) có ổn định giữa các giao dịch của cùng một khách không? Nếu không, mọi phân tích theo các cột này phải hiểu là nhãn theo giao dịch, không phải thuộc tính của khách.</li>
+  <li>RFM tại một mốc cắt thời gian có dự báo được việc khách quay lại và chi tiêu sau mốc không? Nếu chỉ chạy được một chiến dịch thử nghiệm, chọn nhóm khách nào, vì sao, và đo kết quả bằng gì?</li>
+</ol>
+
+<h2>Cấu trúc dữ liệu</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Bảng</th><th>Số dòng</th><th>Số cột</th><th>Grain</th><th>PK</th></tr></thead>
+  <tbody>
+    <tr><td>Banking_Transactional_Dataset (nguồn, nạp nguyên trạng vào raw_banking)</td><td>20.000</td><td>19</td><td>Một giao dịch; thuộc tính khách hàng lặp lại trên từng dòng</td><td>TransactionID</td></tr>
+    <tr><td>fact_trans (nạp từ clean_banking, sau làm sạch)</td><td>20.000</td><td>24</td><td>Một giao dịch; số tiền đã quy đổi USD, giữ Amount và Currency gốc, kèm các cột cờ outlier</td><td>transaction_id</td></tr>
+    <tr><td>ref_fx_rate</td><td>882</td><td>2</td><td>Một ngày (tỷ giá quy đổi EUR/USD, nguồn ECB)</td><td>rate_date</td></tr>
+    <tr><td>dim_date</td><td>882</td><td>9</td><td>Một ngày</td><td>Date</td></tr>
+    <tr><td>dim_cus</td><td>8.025</td><td>5</td><td>Một khách hàng; giữ trạng thái giao dịch lần gần nhất của khách (phục vụ trang Overview)</td><td>customer_id</td></tr>
+    <tr><td>dim_branch</td><td>8</td><td>3</td><td>Một thành phố chi nhánh, kèm tọa độ</td><td>branch_city</td></tr>
+    <tr><td>RFM_Calc</td><td>8.025</td><td>14</td><td>Một khách hàng (điểm R, F, M và RFM_Segment)</td><td>customer_id</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Các bảng nạp thêm để phục vụ phân tích (bảng hành động RFM, bảng Poisson kỳ vọng, bảng chuyển Segment, bảng phân loại phí…) không phải bảng liên kết từ dữ liệu chính nên không liệt kê ở đây.</p>
+
+<h2>Mô tả cột của bảng nguồn</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Cột</th><th>Nhóm</th><th>Mô tả</th><th>Lưu ý</th></tr></thead>
+  <tbody>
+    <tr><td>TransactionID</td><td>Định danh</td><td>Mã giao dịch</td><td>Khóa chính</td></tr>
+    <tr><td>CustomerID</td><td>Định danh</td><td>Mã khách hàng</td><td>Khóa nhóm để gộp về cấp khách hàng; không nối sang bảng khác</td></tr>
+    <tr><td>TransactionDate</td><td>Giao dịch</td><td>Ngày giao dịch</td><td>01/2023 đến 20/05/2025</td></tr>
+    <tr><td>TransactionType</td><td>Giao dịch</td><td>Loại giao dịch: Deposit, Withdrawal, Transfer, Card Payment, Loan Payment, Fee</td><td>Mỗi loại chiếm ~16,7% số giao dịch</td></tr>
+    <tr><td>Amount</td><td>Giao dịch</td><td>Giá trị giao dịch</td><td>Quy đổi về USD khi phân tích</td></tr>
+    <tr><td>Currency</td><td>Giao dịch</td><td>Đơn vị tiền tệ gốc (EUR hoặc USD)</td><td>Giữ lại để truy vết</td></tr>
+    <tr><td>ProductCategory</td><td>Sản phẩm</td><td>Category of the financial product involved in the transaction (data dictionary): Checking Account, Credit Card, Loan, Mortgage, Savings Account</td><td>Sản phẩm liên quan đến giao dịch, không phải sản phẩm khách đang nắm giữ</td></tr>
+    <tr><td>ProductSubcategory</td><td>Sản phẩm</td><td>Nhóm chi tiết hơn của ProductCategory</td><td></td></tr>
+    <tr><td>Channel</td><td>Kênh và địa điểm</td><td>Kênh giao dịch: ATM, Branch, Online, Mobile</td><td>~25% số giao dịch mỗi kênh</td></tr>
+    <tr><td>BranchCity</td><td>Kênh và địa điểm</td><td>Thành phố của chi nhánh</td><td>8 thành phố; không có mã chi nhánh</td></tr>
+    <tr><td>BranchLat, BranchLong</td><td>Kênh và địa điểm</td><td>Tọa độ của thành phố</td><td>Dùng cho bản đồ</td></tr>
+    <tr><td>CreditCardFees</td><td>Phí</td><td>Phí thẻ tín dụng</td><td>Chỉ phát sinh ở ProductCategory = Credit Card</td></tr>
+    <tr><td>InsuranceFees</td><td>Phí</td><td>Phí bảo hiểm</td><td>Chỉ phát sinh ở ProductCategory = Loan</td></tr>
+    <tr><td>LatePaymentAmount</td><td>Phí</td><td>Amount charged due to late payment (data dictionary)</td><td>Chỉ phát sinh ở TransactionType = Loan Payment; không tỷ lệ cố định với Amount</td></tr>
+    <tr><td>CustomerScore</td><td>Khách hàng</td><td>Điểm khách hàng</td><td>Đổi giữa các giao dịch của cùng khách (99,9% khách có từ 2 giao dịch)</td></tr>
+    <tr><td>MonthlyIncome</td><td>Khách hàng</td><td>Thu nhập hàng tháng</td><td>Đổi ở 100% khách có từ 2 giao dịch</td></tr>
+    <tr><td>CustomerSegment</td><td>Khách hàng</td><td>Phân khúc theo thu nhập: Low, Middle, High Income Segment</td><td>Đổi ở 79,8% khách có từ 2 giao dịch</td></tr>
+    <tr><td>RecommendedOffer</td><td>Marketing</td><td>Financial offer được gán cho giao dịch</td><td>Đổi ở 91,5% khách có từ 2 giao dịch; là bảng tra cứu theo (CustomerSegment, ProductCategory)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Quan hệ giữa bảng</h2>
+<p>Sơ đồ mô tả nguồn dữ liệu, pipeline ELT và mô hình quan hệ trong Power BI.</p>
+<figure>
+<svg viewBox="0 0 1000 420" role="img" aria-label="Sơ đồ nguồn dữ liệu, pipeline và mô hình Power BI">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <style>
+    .b{fill:#fff4ef;stroke:#d64f22;stroke-width:1.5}
+    .f{fill:#ffe3d6;stroke:#d64f22;stroke-width:2}
+    .t{font:600 13px "Segoe UI",Arial,sans-serif;fill:#1f2937;text-anchor:middle}
+    .s{font:400 12px "Segoe UI",Arial,sans-serif;fill:#4b5563;text-anchor:middle}
+    .h{font:700 13px "Segoe UI",Arial,sans-serif;fill:#6b7280}
+    .l{stroke:#6b7280;stroke-width:1.5;fill:none}
+    .c{font:600 12px "Segoe UI",Arial,sans-serif;fill:#d64f22;text-anchor:middle}
+  </style>
+  <text class="h" x="20" y="22">Nguồn và pipeline ELT</text>
+  <rect class="b" x="20" y="36" width="215" height="66" rx="8"/>
+  <text class="t" x="127" y="60">Google Sheet</text>
+  <text class="s" x="127" y="78">Banking_Transactional_Dataset</text>
+  <text class="s" x="127" y="94">20.000 dòng × 19 cột</text>
+  <rect class="b" x="290" y="36" width="190" height="66" rx="8"/>
+  <text class="t" x="385" y="62">BigQuery raw_banking</text>
+  <text class="s" x="385" y="82">nạp nguyên trạng</text>
+  <rect class="b" x="535" y="36" width="215" height="66" rx="8"/>
+  <text class="t" x="642" y="58">BigQuery clean_banking</text>
+  <text class="s" x="642" y="76">SQL làm sạch, quy đổi USD</text>
+  <text class="s" x="642" y="92">theo ref_fx_rate</text>
+  <rect class="b" x="805" y="36" width="175" height="66" rx="8"/>
+  <text class="t" x="892" y="62">Power BI</text>
+  <text class="s" x="892" y="82">model và dashboard</text>
+  <path class="l" d="M235 69 H288" marker-end="url(#arr)"/>
+  <path class="l" d="M480 69 H533" marker-end="url(#arr)"/>
+  <path class="l" d="M750 69 H803" marker-end="url(#arr)"/>
+  <rect class="b" x="535" y="130" width="215" height="44" rx="8"/>
+  <text class="t" x="642" y="150">ref_fx_rate</text>
+  <text class="s" x="642" y="166">882 dòng × 2 cột (ECB)</text>
+  <path class="l" d="M642 130 V104" marker-end="url(#arr)"/>
+
+  <text class="h" x="20" y="216">Mô hình trong Power BI (quan hệ 1 : N, một chiều từ bảng chiều sang fact_trans)</text>
+  <rect class="b" x="60" y="236" width="210" height="60" rx="8"/>
+  <text class="t" x="165" y="262">dim_date</text>
+  <text class="s" x="165" y="280">Date · 882 dòng × 9 cột</text>
+  <rect class="b" x="60" y="336" width="210" height="60" rx="8"/>
+  <text class="t" x="165" y="362">dim_cus</text>
+  <text class="s" x="165" y="380">customer_id · 8.025 × 5</text>
+  <rect class="f" x="390" y="276" width="220" height="80" rx="8"/>
+  <text class="t" x="500" y="308">fact_trans</text>
+  <text class="s" x="500" y="328">transaction_id</text>
+  <text class="s" x="500" y="344">20.000 dòng × 24 cột</text>
+  <rect class="b" x="730" y="236" width="210" height="60" rx="8"/>
+  <text class="t" x="835" y="262">RFM_Calc</text>
+  <text class="s" x="835" y="280">customer_id · 8.025 × 14</text>
+  <rect class="b" x="730" y="336" width="210" height="60" rx="8"/>
+  <text class="t" x="835" y="362">dim_branch</text>
+  <text class="s" x="835" y="380">branch_city · 8 dòng × 3 cột</text>
+  <path class="l" d="M270 266 L388 298" marker-end="url(#arr)"/>
+  <text class="c" x="318" y="270">1 : N</text>
+  <path class="l" d="M270 366 L388 334" marker-end="url(#arr)"/>
+  <text class="c" x="318" y="372">1 : N</text>
+  <path class="l" d="M730 266 L612 298" marker-end="url(#arr)"/>
+  <text class="c" x="682" y="270">1 : N</text>
+  <path class="l" d="M730 366 L612 334" marker-end="url(#arr)"/>
+  <text class="c" x="682" y="372">1 : N</text>
+</svg>
+<figcaption>ref_fx_rate chỉ dùng trong BigQuery để quy đổi tiền tệ, không nối trong Power BI. dim_cus và RFM_Calc cùng nối với fact_trans qua customer_id.</figcaption>
+</figure>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Bảng cha</th><th>Khóa cha</th><th>Bảng con</th><th>Khóa con</th><th>Cardinality</th><th>Power BI</th><th>Lưu ý</th></tr></thead>
+  <tbody>
+    <tr><td>dim_date</td><td>Date</td><td>fact_trans</td><td>transaction_date</td><td>1:N</td><td>Single; từ dimension sang fact</td><td>Dùng cờ tháng đủ ngày để loại tháng 05/2025 (chưa đủ ngày)</td></tr>
+    <tr><td>dim_cus</td><td>customer_id</td><td>fact_trans</td><td>customer_id</td><td>1:N</td><td>Single; từ dimension sang fact</td><td>Giữ trạng thái giao dịch lần gần nhất của khách, dùng cho trang Overview</td></tr>
+    <tr><td>RFM_Calc</td><td>customer_id</td><td>fact_trans</td><td>customer_id</td><td>1:N</td><td>Single; từ dimension sang fact</td><td>Điểm RFM là calculated column nên không đổi theo slicer</td></tr>
+    <tr><td>dim_branch</td><td>branch_city</td><td>fact_trans</td><td>branch_city</td><td>1:N</td><td>Single; từ dimension sang fact</td><td>8 thành phố, kèm tọa độ cho bản đồ</td></tr>
+    <tr><td>ref_fx_rate</td><td>rate_date</td><td>clean_banking</td><td>Ngày giao dịch</td><td>1:N</td><td>Không nối trong Power BI</td><td>JOIN trong SQL (BigQuery) theo ngày giao dịch để quy đổi Amount và các cột phí về USD</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Định nghĩa KPI</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>KPI</th><th>Cách tính</th><th>Nguồn</th><th>Phạm vi</th><th>Đơn vị</th><th>Lưu ý</th></tr></thead>
+  <tbody>
+    <tr><td>Transactions</td><td>COUNT DISTINCT TransactionID</td><td>fact_trans</td><td>Toàn kỳ; theo tháng giao dịch</td><td>Giao dịch</td><td>Tháng 05/2025 chỉ có 20 ngày</td></tr>
+    <tr><td>Customers</td><td>DISTINCTCOUNT CustomerID</td><td>fact_trans</td><td>Toàn kỳ</td><td>Khách</td><td>Đếm theo CustomerID, không theo Segment vì Segment đổi theo giao dịch</td></tr>
+    <tr><td>Repeat Customers</td><td>Số khách có từ 2 giao dịch trở lên</td><td>fact_trans</td><td>Toàn kỳ</td><td>Khách</td><td>Trung bình ~2,5 giao dịch mỗi khách nên dữ liệu theo từng khách khá thưa</td></tr>
+    <tr><td>Amount</td><td>SUM Amount đã quy đổi USD theo tỷ giá ECB ngày giao dịch</td><td>fact_trans</td><td>Theo TransactionDate</td><td>USD</td><td>Là giá trị giao dịch, không phải doanh thu của ngân hàng</td></tr>
+    <tr><td>ATV</td><td>Amount / Transactions; kèm median</td><td>fact_trans</td><td>Theo sản phẩm, loại giao dịch</td><td>USD/giao dịch</td><td>So sánh theo từng ProductCategory vì ATV khác nhau theo sản phẩm</td></tr>
+    <tr><td>Fee revenue</td><td>SUM(CreditCardFees + InsuranceFees + LatePaymentAmount), đã quy đổi USD</td><td>fact_trans</td><td>Theo TransactionDate</td><td>USD</td><td>Doanh thu phí quan sát được, không phải lợi nhuận (không có chi phí); không dùng giao dịch loại Fee để tính doanh thu phí</td></tr>
+    <tr><td>Late Txn Rate</td><td>Số giao dịch có LatePaymentAmount &gt; 0 / Transactions</td><td>fact_trans</td><td>Toàn kỳ; theo nhóm</td><td>%</td><td>LatePaymentAmount chỉ ở Loan Payment nên chỉ số phản ánh tỷ trọng Loan Payment, không phải rủi ro tín dụng</td></tr>
+    <tr><td>% khách từng có giao dịch trễ</td><td>Số khách có ít nhất 1 giao dịch LatePaymentAmount &gt; 0 / Customers</td><td>fact_trans</td><td>Toàn kỳ</td><td>%</td><td>Tăng theo số giao dịch của khách (xấp xỉ 1 − (5/6)^n); không dùng để so sánh các nhóm khách</td></tr>
+    <tr><td>Cross-sell Index</td><td>AVERAGE số ProductCategory khác nhau của mỗi khách</td><td>fact_trans</td><td>Toàn kỳ</td><td>Sản phẩm/khách</td><td>ProductCategory là sản phẩm liên quan đến giao dịch; chỉ số tăng theo số giao dịch của khách</td></tr>
+    <tr><td>Channel share</td><td>Transactions theo Channel / Transactions</td><td>fact_trans</td><td>Theo tháng hoặc quý</td><td>%</td><td>Dao động hằng tháng khoảng ±3 điểm phần trăm; không kết luận từ chênh lệch nhỏ</td></tr>
+    <tr><td>MoM growth</td><td>Amount tháng t / Amount tháng t−1 − 1</td><td>fact_trans + dim_date</td><td>Chỉ tháng đủ ngày (Is_Full_Month = 1)</td><td>%</td><td>Loại tháng 05/2025</td></tr>
+    <tr><td>Recency</td><td>Ngày cuối dataset (20/05/2025) − ngày giao dịch cuối của khách</td><td>RFM_Calc</td><td>Mỗi khách</td><td>Ngày</td><td>Bin cố định: R4 ≤ 90 ngày, R3 từ 91 ngày đến P50 (224 ngày), R2 từ P50 đến P75, R1 &gt; P75</td></tr>
+    <tr><td>Frequency, Monetary</td><td>F = số giao dịch của khách, bin 1 / 2 / 3 / 4+; M = tổng Amount USD của khách, chia 4 nhóm bằng PERCENTILE.INC (25/50/75)</td><td>RFM_Calc</td><td>Mỗi khách</td><td>Giao dịch; USD</td><td>Không loại outlier (nếu loại, 1,45% khách đổi nhóm M)</td></tr>
+    <tr><td>RFM_Segment</td><td>Quy tắc SWITCH trên R, F, M thành 9 nhóm: Champion, Golden, Normal, Upsell, One-time High-Value, Low Engagement, Can't Lose, At Risk, Inactive / Low-Value</td><td>RFM_Calc</td><td>Mỗi khách</td><td>Nhóm</td><td>Calculated column; nhóm có dưới 250 khách có độ tin cậy thấp</td></tr>
+    <tr><td>Value Index</td><td>% Amount của nhóm / % khách của nhóm</td><td>RFM_Calc + fact_trans</td><td>Theo nhóm RFM</td><td>Chỉ số</td><td>Lớn hơn 1 nghĩa là nhóm đóng góp vượt tỷ trọng số khách; giá trị theo F một phần là hệ quả cơ học</td></tr>
+    <tr><td>Return rate sau mốc cắt</td><td>Khách có ít nhất 1 giao dịch sau mốc / khách có giao dịch trước mốc (mốc 31/12/2024)</td><td>fact_trans (notebook)</td><td>Theo nhóm R, F, M tại mốc cắt</td><td>%</td><td>Dùng để kiểm tra RFM có dự báo được hành vi sau mốc không; kết quả ghi trong notebook</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Giả định và giới hạn</h2>
+<ul>
+  <li>Không có dữ liệu chi phí, nên chỉ phân tích các khoản phí quan sát được, không tính được lợi nhuận.</li>
+  <li>Không có dữ liệu khách có chấp nhận offer hay không, nên không đánh giá được hiệu quả của offer.</li>
+  <li>Không có bảng số dư hay sản phẩm đang nắm giữ; cross-sell chỉ suy ra từ các sản phẩm khách đã giao dịch.</li>
+  <li>LatePaymentAmount chỉ xuất hiện ở giao dịch Loan Payment, nên không phản ánh rủi ro tín dụng của khách.</li>
+  <li>Không có cột loại khách (cá nhân hay doanh nghiệp) và không có mã chi nhánh (chỉ có BranchCity).</li>
+  <li>Các thuộc tính khách hàng (MonthlyIncome, CustomerSegment, CustomerScore, RecommendedOffer) đổi giữa các giao dịch của cùng khách, nên được xử lý như nhãn theo giao dịch; bảng dim_cus chỉ giữ trạng thái ở giao dịch gần nhất của mỗi khách để quan sát tổng quan, không coi là thuộc tính cố định.</li>
+  <li>Ngưỡng RFM là lựa chọn của người làm; nhóm có dưới 250 khách có độ tin cậy thấp.</li>
+  <li>Dataset có nhiều dấu hiệu là dữ liệu mô phỏng (cơ cấu sản phẩm, kênh, thành phố, loại giao dịch đều nhau; RecommendedOffer là bảng tra cứu); mọi kết luận chỉ áp dụng cho dataset này và mọi đề xuất là giả thuyết.</li>
+</ul>
+
+<h2>Sản phẩm đầu ra</h2>
+<ul>
+  <li>Dashboard Power BI: Overview, Customer Segmentation, RFM, Transaction Behavior, Product và Fees, Recommendation, Methodology &amp; Data Quality.</li>
+  <li>Notebook phân tích (kiểm tra tính ổn định của dữ liệu, kiểm định, backtest RFM) và README trên GitHub.</li>
+  <li>Slide kết luận, kèm phần kỹ thuật ở phụ lục.</li>
+</ul>
+
+</div>
+</body>
+</html>

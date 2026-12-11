@@ -1,0 +1,35 @@
+# 1. File khóa bảo mật & biến môi trường (tuyệt đối không đưa lên GitHub)
+*.json
+.env
+.env.*
+
+# 2. Thư mục dữ liệu gốc & file nháp/ghi chú cá nhân
+Project_Files/
+~$*
+Checklist_*
+Note.docx
+*.docx
+*.doc
+
+# 3. File Excel / bảng tính không liên quan (chặn *.xlsx, *.xls nhưng mở lại thư mục outputs/ và powerbi/)
+*.xlsx
+*.xls
+!outputs/**
+!powerbi/**
+
+# 4. File hình ảnh không liên quan (chặn ảnh rời/ảnh chụp màn hình; nếu có ảnh dashboard trong docs/ thì mở lại docs/)
+Screenshot*
+*.png
+*.jpg
+*.jpeg
+*.webp
+!docs/**
+
+# 5. File rác hệ thống, Python & Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini

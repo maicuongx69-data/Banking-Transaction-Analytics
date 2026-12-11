@@ -1,0 +1,10 @@
+﻿RFM_Segment,So_khach,Pct_Amount,Muc_tieu,Hanh_dong_de_xuat,Luu_y
+7.Can't Lose,1449,26.35,Win-back ( Ưu tiên 1),"Im lặng trên 224 ngày, trong khi nhịp giao dịch thường ngày khoảng 117 ngày. Tiếp cận trước nhóm R = 2 (vừa rời), sau đó R = 1. Ưu đãi hướng Loan/Mortgage vì khoảng 44% giao dịch của nhóm ở hai sản phẩm này.","Đề xuất, chưa có dữ liệu phản hồi để kiểm chứng. Có thể thu hẹp tệp bằng R <= 2 và F >= 3."
+1.Champion,1261,32.33,Giữ chân,Chăm sóc ưu tiên. Đặt cảnh báo khi khoảng im lặng vượt nhịp giao dịch thường ngày của chính khách.,"Nhóm đóng góp Amount lớn nhất, cần bảo vệ."
+2.Golden,1101,15.98,Nâng giá trị,Kích hoạt thêm giao dịch (F từ 3 lên 4+) để chuyển lên Champion.,Đề xuất.
+3.Normal,974,6.91,Duy trì chi phí thấp,"Truyền thông tự động, không đầu tư thêm. Cơ cấu nghiêng về Checking và Savings.",Đề xuất.
+"4.Upsell (Frequent, Low-Value)",92,0.76,Thử nghiệm nhỏ,Giao dịch nhiều nhưng giá trị thấp. Thử đề xuất sản phẩm giá trị cao hơn.,"Chỉ khoảng 92 khách, không rút kết luận mạnh."
+5.One-time High-Value,201,2.5,Cross-sell,"Khách vay/thế chấp một lần (99% giao dịch là Loan hoặc Mortgage). Đề xuất sản phẩm khác như thẻ, tiết kiệm. Khách giao dịch trong 90 ngày gần nhất (cờ Is_New_OneTime_HV) làm onboarding sau vay.","Nhóm nhỏ, độ tin cậy thấp. High-Value ở đây là M >= 3 (trên trung vị), không phải top 25%."
+6.Low Engagement,215,0.88,Kích hoạt lần 2,"Khách mới giao dịch một lần, giá trị thấp. Theo dõi trước khi đầu tư chi phí.","Nhóm nhỏ, độ tin cậy thấp."
+8.At Risk,675,5.52,Ngăn rời,"Nhắc nhẹ, chi phí thấp. Chỉ nâng mức can thiệp nếu Recency tiếp tục giảm.",Đề xuất.
+9.Inactive / Low-Value,2057,8.77,Không đầu tư,Chỉ truyền thông đại trà. Đánh giá lại nếu khách quay lại giao dịch.,"Chưa đủ bằng chứng khách đã rời bỏ, phần lớn là khách một giao dịch."

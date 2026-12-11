@@ -1,0 +1,22 @@
+SELECT
+  transaction_id,
+  customer_id,
+  transaction_date,
+  transaction_type,
+  amount_usd AS amount,
+  product_category,
+  product_subcategory,
+  channel,
+  branch_city,
+  credit_card_fees_usd AS credit_card_fees,
+  insurance_fees_usd AS insurance_fees,
+  late_payment_amount_usd AS late_payment_amount,
+  monthly_income,
+  customer_segment,
+  customer_score,
+  recommended_offer,
+  is_amount_outlier,
+  is_credit_card_fee_outlier,
+  is_insurance_fee_outlier,
+  is_late_payment_outlier
+FROM clean_banking_mc.banking_transactional;

@@ -1,0 +1,11 @@
+﻿Thứ tự kiểm tra,"Điều kiện (R, F, M là điểm 1–4)",RFM_Segment,Ý nghĩa
+1,F = 1 và M ≥ 3,05. One-time High-Value,Khách chỉ 1 giao dịch nhưng giá trị trên trung vị
+2,F = 1 và R = 4,06. Low Engagement,"Khách mới (≤ 90 ngày), 1 giao dịch, giá trị thấp"
+3,F = 1 (còn lại),09. Inactive / Low-Value,"1 giao dịch, không mới, giá trị thấp"
+4,R ≥ 3 và M = 4 và F ≥ 3,01. Champion,"Còn hoạt động, giá trị cao nhất, giao dịch nhiều"
+5,R ≥ 3 và M ≥ 3,02. Golden,"Còn hoạt động, giá trị cao (chưa vào Champion)"
+6,R ≥ 3 và F = 4,"04. Upsell (Frequent, Low-Value)","Còn hoạt động, giao dịch nhiều, giá trị thấp"
+7,R ≥ 3 (còn lại),03. Normal,"Còn hoạt động, các trường hợp còn lại"
+8,M ≥ 3,07. Can't Lose,"Không còn hoạt động (R ≤ 2), giá trị cao"
+9,F = 2 và M = 1,09. Inactive / Low-Value,"Không còn hoạt động, 2 giao dịch, giá trị thấp nhất"
+10,Còn lại,08. At Risk,"Không còn hoạt động, các trường hợp còn lại"
