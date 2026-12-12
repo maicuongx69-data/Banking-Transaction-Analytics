@@ -77,7 +77,7 @@ Mô hình dữ liệu → Dashboard
 |---|---|---|
 | `fact_trans` | 20.000 dòng × 24 cột | Giao dịch đã làm sạch, kèm cờ outlier và `prev_segment` |
 | `dim_date` | 882 dòng × 9 cột | Bảng ngày, nối với TransactionDate |
-| `dim_cus` | 8.025 dòng × 5 cột | Chỉ số hành vi ở lần cuối giao dịch theo khách hàng (ngày đầu/cuối, số giao dịch, tổng Amount…) |
+| `dim_cus` | 8.025 dòng × 5 cột | Chỉ các hành vi ở lần cuối giao dịch theo khách hàng (ngày, số giao dịch, tổng Amount…) |
 | `dim_branch` | 8 dòng × 3 cột | Thành phố chi nhánh và tọa độ |
 | `RFM_Calc` | 8.025 dòng × 14 cột | Điểm R, F, M và RFM_Segment của từng khách |
 
